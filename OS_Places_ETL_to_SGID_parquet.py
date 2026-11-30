@@ -563,9 +563,7 @@ def numeric_check(string):
         if char.isnumeric() or char in ('-'):
             numeric += 1
             
-    percent = float(numeric/total)
-    
-    if total < 3:
+    percent = float(numeric / total) if total else 0
         result = 'bad'
     elif percent > 0.5:
         result = 'bad'
