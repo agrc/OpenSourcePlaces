@@ -478,7 +478,8 @@ def create_places():
     poi_query = (
         "name IS NOT NULL AND name NOT IN ('', ' ') "
         "AND fclass IS NOT NULL AND fclass <> '' "
-        "AND fclass <> 'camp_pitch'"
+        "AND fclass NOT IN "
+        "('camp_pitch', 'place_of_worship', 'charging_station')"
     )
         
     arcpy.conversion.FeatureClassToFeatureClass(pois, today_db, pois_FC_name, poi_query)
@@ -495,7 +496,8 @@ def create_places():
     poi_areas_query = (
         "name IS NOT NULL AND name NOT IN ('', ' ') "
         "AND fclass IS NOT NULL AND fclass <> '' "
-        "AND fclass <> 'camp_pitch' "
+        "AND fclass NOT IN "
+        "('camp_pitch', 'place_of_worship', 'charging_station') "
         "AND (fclass <> 'golf_course' OR "
         "(name NOT LIKE '%Hole%' AND name NOT LIKE '%hole%'))"
     )
