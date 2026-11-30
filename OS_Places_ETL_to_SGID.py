@@ -191,7 +191,7 @@ timeout=210,
             # exponential backoff as for network exceptions.
             retry_after = response.headers.get("Retry-After")
             try:
-                delay = float(retry_after)
+                delay = min(max(float(retry_after), 0), 30)
             except (TypeError, ValueError):
                 delay = min(2 ** attempt, 30)
             print(
