@@ -564,6 +564,8 @@ def numeric_check(string):
             numeric += 1
             
     percent = float(numeric / total) if total else 0
+    
+    if total < 3:
         result = 'bad'
     elif percent > 0.5:
         result = 'bad'
