@@ -169,7 +169,7 @@ def get_overpass_df(query_string):
                 url=url,
                 data=payload,
                 headers=headers,
-                timeout=150,
+timeout=210,
             )
         except requests.RequestException:
             # Includes connection and timeout failures. Re-raise the final
